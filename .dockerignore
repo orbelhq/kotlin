@@ -1,0 +1,9 @@
+# Only what the image needs; never .env, a database or the git history.
+*
+!gradle
+!gradlew
+!*.gradle.kts
+!gradle.properties
+!src
+!bootstrap
+!database

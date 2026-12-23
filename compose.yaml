@@ -1,0 +1,30 @@
+# docker compose up starts the API on http://localhost:8000; docker compose down stops it.
+x-api: &api
+  build: .
+  init: true
+  # .env is for development: with APP_DEBUG=true, the port below answers this computer only.
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - storage:/app/storage
+
+services:
+  # Applies the migrations, then ends: the API starts after it.
+  migrate:
+    <<: *api
+    command: ['orbel', 'migrate']
+
+  api:
+    <<: *api
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - '127.0.0.1:${PORT:-8000}:8000'
+    environment:
+      HOST: 0.0.0.0
+      PORT: '8000'
+
+volumes:
+  storage:

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Builds the project, then runs a command of it: ./orbel list, ./orbel serve, ./orbel migrate.
+set -eu
+
+cd "$(dirname "$0")"
+./gradlew --quiet --console=plain installDist
+[ $# -gt 0 ] || set -- list
+exec build/install/orbel/bin/orbel "$@"

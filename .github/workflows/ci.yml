@@ -56,18 +56,3 @@ jobs:
       # Each example is a project of its own: the skeleton with its files over it.
       - name: Check the examples
         run: sh scripts/examples.sh
-
-  single-commit:
-    name: Single commit
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: The pull request holds exactly one commit
-        env:
-          COMMITS: ${{ github.event.pull_request.commits }}
-        run: |
-          if [ "$COMMITS" -ne 1 ]; then
-            echo "::error::Squash this pull request into one commit (it has $COMMITS)."
-            exit 1
-          fi

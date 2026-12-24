@@ -28,5 +28,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # A project runs on the JVM 21, as Orbel does: only the digest and the updates of Java 21 move here.
+    ignore:
+      - dependency-name: eclipse-temurin
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: build

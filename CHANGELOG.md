@@ -5,6 +5,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0-alpha.1] - 2026-12-24
+
 ### Added
 
 - An empty API with Orbel for Kotlin: `bootstrap/App.kt` for what every domain shares, `bootstrap/Routes.kt` for the domains of

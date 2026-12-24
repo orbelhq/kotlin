@@ -17,6 +17,8 @@ services:
 
   api:
     <<: *api
+    # The API stops when its memory is full: it starts again.
+    restart: unless-stopped
     depends_on:
       migrate:
         condition: service_completed_successfully

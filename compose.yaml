@@ -19,6 +19,8 @@ services:
     <<: *api
     # The API stops when its memory is full: it starts again.
     restart: unless-stopped
+    # What it needs to end the requests that it answers: Docker kills it after 10 seconds otherwise.
+    stop_grace_period: 30s
     depends_on:
       migrate:
         condition: service_completed_successfully

@@ -7,7 +7,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- A new project uses Orbel `0.1.0-alpha.3`, which bounds the connections and the queries of the API: its `UPGRADE.md` says what
+- A new project uses Orbel `0.1.0-alpha.4`, which bounds the connections and the queries of the API: its `UPGRADE.md` says what
   to set behind a proxy.
 - `.env.example` shows `DATABASE_TIMEOUT` and `MAX_CONNECTIONS`, and `compose.yaml` starts the API again when it stops.
 - `compose.yaml` gives the API 30 seconds to end its requests before Docker kills it, instead of 10.

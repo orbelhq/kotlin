@@ -9,6 +9,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 - A new project uses Orbel `0.1.0-alpha.2`, whose `cache.delete` answers `false` for a value whose time is over,
   and whose log leaves every query string out.
+- `.env.example` shows `DATABASE_TIMEOUT` and `MAX_CONNECTIONS`, and `compose.yaml` starts the API again when it stops.
 
 ## [0.1.0-alpha.1] - 2026-12-24
 

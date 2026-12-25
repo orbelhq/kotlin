@@ -69,8 +69,9 @@ shares: the middlewares and the limit of each client; one of your own goes in `b
 lists the domains of each version, then the seeds. `database/migrations/` holds the tables, one `.sql` file per change, and
 `database/seeds/` the fake rows of `./orbel db seed`, a file per domain.
 
-The package of a file is the one of its folder after `app`: `app.users` for `src/main/kotlin/users/`, `app.bootstrap`,
-`app.database.seeds`.
+The package of a file is the one of its folder after the `group` of `build.gradle.kts`, `app` in a new project: `app.users` for
+`src/main/kotlin/users/`, `app.bootstrap`, `app.database.seeds`. `./orbel package com.acme.shop` renames it everywhere: never
+by hand.
 
 Each folder of `src/main/kotlin/` is a domain. It is flat, with a file per role:
 

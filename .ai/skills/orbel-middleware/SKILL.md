@@ -17,7 +17,8 @@ description: Add behaviour around the requests of an Orbel Kotlin API (CORS, rat
 
 # Write one
 
-It is a value, in a file of `bootstrap/middleware/`. It throws an `HttpProblem` to refuse:
+It is a value, in a file of `bootstrap/middleware/`. It throws an `HttpProblem` to refuse. `app` is
+the `group` of `build.gradle.kts`: write that of the project.
 
 ```kotlin
 package app.bootstrap.middleware

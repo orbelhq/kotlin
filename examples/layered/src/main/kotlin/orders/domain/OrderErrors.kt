@@ -1,6 +1,9 @@
 package app.orders.domain
 
-/** What the domain refuses. [app.orders.orderModule] says how HTTP answers each one, and the compiler asks for all. */
+/**
+ * What the domain refuses. [app.orders.orderModule] says how HTTP answers each one, and the
+ * compiler asks for all.
+ */
 sealed class OrderError(
     message: String,
 ) : Exception(message)

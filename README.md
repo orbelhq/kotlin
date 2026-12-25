@@ -28,10 +28,13 @@ You need a JDK 21, and nothing else.
 git clone https://github.com/orbelhq/kotlin my-api
 cd my-api
 cp .env.example .env
+./orbel package com.acme.shop
 ./orbel make resource Product name:string price:number
 ./orbel migrate
 ./orbel serve
 ```
+
+`com.acme.shop` stands for the package of your project: the domain of your organisation, reversed, then the name of the API.
 
 Then try it:
 
@@ -64,9 +67,9 @@ curl localhost:8000/openapi.json
 | `orbel`                          | Builds the project, then runs a command of it                         |
 | `.ai/skills/`                    | What an AI agent reads to add a domain, a route or a migration        |
 
-Every source is in the package `app`, the `group` of `build.gradle.kts`, which no folder repeats: `app.users` is
-`src/main/kotlin/users/`. To give the project a name of its own, change the group and the packages together: `./orbel check`
-says which ones are left.
+Every source is in one package, the `group` of `build.gradle.kts`, which no folder repeats: `com.acme.shop.users` is
+`src/main/kotlin/users/`. It is `app` until `./orbel package com.acme.shop` renames it, in the group, the sources and the
+examples; the command works at any time.
 
 Two examples show a domain, each one with its migration and its tests. Copy one over the project to run it,
 `cp -R examples/flat/. .`, or delete `examples/`:

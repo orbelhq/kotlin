@@ -1,5 +1,5 @@
 plugins {
-    id("com.orbelhq.orbel") version "0.1.0-alpha.6"
+    id("com.orbelhq.orbel") version "0.1.0-alpha.7"
 }
 
 // The package that every source of the project starts with: app.users is the folder src/main/kotlin/users.

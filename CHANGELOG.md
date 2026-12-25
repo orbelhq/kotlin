@@ -7,7 +7,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- A new project uses Orbel `0.1.0-alpha.8`, which bounds the connections, the queries and the memory of the API: its `UPGRADE.md`
+- A new project uses Orbel `0.1.0-alpha.9`, which bounds the connections, the queries and the memory of the API: its `UPGRADE.md`
   says what to set behind a proxy.
 - `.env.example` shows `DATABASE_TIMEOUT`, `MAX_CONNECTIONS` and `DATABASE_READ_URL`, a replica read only where the code asks
   for it, and `compose.yaml` starts the API again when it stops.

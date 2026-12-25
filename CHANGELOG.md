@@ -12,6 +12,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - `.env.example` shows `DATABASE_TIMEOUT`, `MAX_CONNECTIONS` and `DATABASE_READ_URL`, a replica read only where the code asks
   for it, and `compose.yaml` starts the API again when it stops.
 - `compose.yaml` gives the API 30 seconds to end its requests before Docker kills it, instead of 10.
+- The `Dockerfile` gives Java half of the memory of the container, instead of a quarter: `JAVA_OPTS` changes it.
 
 ## [0.1.0-alpha.1] - 2026-12-24
 

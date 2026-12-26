@@ -75,14 +75,14 @@ by hand.
 
 Each folder of `src/main/kotlin/` is a domain. It is flat, with a file per role:
 
-| File                 | Holds                                                                                   | Never uses                        |
-| -------------------- | --------------------------------------------------------------------------------------- | --------------------------------- |
-| `UserRoutes.kt`      | Its endpoints: a function that gives their list                                         | The tables                        |
-| `UserController.kt`  | What answers each route: it reads the request, calls the service and gives the result   | The tables, the routes            |
-| `UserParams.kt`      | What a client sends, with its rules                                                     | HTTP, the tables, any other role  |
-| `UserResponse.kt`    | The public JSON                                                                         | HTTP, the tables, the service     |
-| `UserService.kt`     | The use cases on its table, which every other domain goes through                       | HTTP, the response                |
-| `User.kt`            | The model: what is stored, and the rules that it keeps by itself                        | HTTP, any other role              |
+| File                | Holds                                                                                 | Never uses                         |
+| ------------------- | ------------------------------------------------------------------------------------- | ---------------------------------- |
+| `UserRoutes.kt`     | Its endpoints: a function that gives their list                                       | The tables                         |
+| `UserController.kt` | What answers each route: it reads the request, calls the service and gives the result | The tables, `OrbelApp`, the routes |
+| `UserParams.kt`     | What a client sends, with its rules                                                   | HTTP, the tables, any other role   |
+| `UserResponse.kt`   | The public JSON                                                                       | HTTP, the tables, the service      |
+| `UserService.kt`    | The use cases on its table, which every other domain goes through                     | HTTP, the response                 |
+| `User.kt`           | The model: what is stored, and the rules that it keeps by itself                      | HTTP, the tables, any other role   |
 
 A domain whose rules weigh more than its storage is written in layers instead, as `examples/layered/` shows. Start flat, and
 move to the layers when the rules ask for it:
@@ -93,12 +93,15 @@ move to the layers when the rules ask for it:
 | `application/`    | The use cases, a class each                                                 | `domain/`, the same Kotlin and `kotlinx.coroutines`     |
 | `infrastructure/` | The adapters of the ports: the tables, the clients of other APIs            | Everything but `http/`                                 |
 | `http/`           | The routes, the controller, the params and the response                     | Everything but `infrastructure/`, SQL and `OrbelApp`    |
-| `OrderModule.kt`  | Binds each port to its adapter, gives the errors a status, and the routes   | The whole domain                                       |
+| `OrderModule.kt`  | Binds each port to its adapter, gives the errors a status, and the routes   | The whole domain, but opens no table                   |
 
 - Another domain is reached through its service, or its use cases, with their params and its model, never through its table. A
   seed does the same.
 - Nothing is written in advance: no empty file, second model, repository interface or event without a need.
 - Dependencies are explicit: a class receives what it uses in its constructor. Every request shares it: it holds no `var`.
+- What holds the tables is private, `private val table`, and what a service shows writes its type: `fun find(id: UserId): User`.
+- The module and `bootstrap/` give `app` to what opens the tables, and open none.
+  `DatabaseSessions(app.database)`, with its import, is of Orbel and stays there.
 
 `tests/feature/` calls the API as a client does, a folder per domain, with `ApiTest.kt` for the API itself. `tests/unit/` tests the
 rules of a model without HTTP nor a database.

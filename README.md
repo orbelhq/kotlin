@@ -76,7 +76,7 @@ Two examples show a domain, each one with its migration and its tests. Copy one 
 
 - [`examples/flat`](examples/flat): the users, a file per role. It is the form that `./orbel make resource` writes.
 - [`examples/layered`](examples/layered): the orders, whose rules are pure Kotlin, in `domain/`, `application/`,
-  `infrastructure/` and `http/`. It is the form that `./orbel make domain --layered` writes.
+  `infrastructure/` and `interfaces/`. It is the form that `./orbel make domain --layered` writes.
 
 [AGENTS.md](AGENTS.md) explains where code goes and the limits it keeps, for humans and coding agents. `./orbel check`
 verifies the work, as CI does.

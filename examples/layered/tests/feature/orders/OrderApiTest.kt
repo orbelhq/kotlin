@@ -1,7 +1,7 @@
 package app.orders
 
 import app.bootstrap.api
-import app.orders.http.OrderResponse
+import app.orders.interfaces.OrderResponse
 import com.orbelhq.orbel.http.Response
 import com.orbelhq.orbel.testing.TestClient
 import com.orbelhq.orbel.testing.at

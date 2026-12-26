@@ -47,6 +47,6 @@ they are at https://github.com/orbelhq/kotlin/tree/HEAD/examples/layered.
    go in `domain/values/`.
 2. `application/`: a class for each use case, `PlaceOrder`, that receives the port and has one method, `run`.
 3. `infrastructure/`: the adapter of the port, `SqlOrders`, which turns a missing row into the error of the domain.
-4. `http/`: the routes, the controller, the params and the response.
+4. `interfaces/`: the routes, the controller, the params and the response.
 5. `OrderModule.kt`: `orderModule(app)` builds them all, gives each error a status with `app.problems<OrderError> { ... }`, and gives the
    routes. `bootstrap/Routes.kt` lists it in a version.

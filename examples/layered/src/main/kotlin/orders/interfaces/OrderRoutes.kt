@@ -1,4 +1,4 @@
-package app.orders.http
+package app.orders.interfaces
 
 import com.orbelhq.orbel.routing.Routes
 import com.orbelhq.orbel.routing.routes

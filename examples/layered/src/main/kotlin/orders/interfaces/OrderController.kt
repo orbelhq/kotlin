@@ -1,4 +1,4 @@
-package app.orders.http
+package app.orders.interfaces
 
 import app.orders.application.CancelOrder
 import app.orders.application.PayOrder

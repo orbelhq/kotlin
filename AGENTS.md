@@ -91,8 +91,8 @@ move to the layers when the rules ask for it:
 | ----------------- | --------------------------------------------------------------------------- | ------------------------------------------------------ |
 | `domain/`         | The entities, their values, rules, errors and ports: pure Kotlin            | Kotlin, `java.time`, `java.math`, `java.util`, itself    |
 | `application/`    | The use cases, a class each                                                 | `domain/`, the same Kotlin and `kotlinx.coroutines`     |
-| `infrastructure/` | The adapters of the ports: the tables, the clients of other APIs            | Everything but `http/`                                 |
-| `http/`           | The routes, the controller, the params and the response                     | Everything but `infrastructure/`, SQL and `OrbelApp`    |
+| `infrastructure/` | The adapters of the ports: the tables, the clients of other APIs            | Everything but `interfaces/`                           |
+| `interfaces/`     | The routes, the controller, the params and the response                     | Everything but `infrastructure/`, SQL and `OrbelApp`    |
 | `OrderModule.kt`  | Binds each port to its adapter, gives the errors a status, and the routes   | The whole domain, but opens no table                   |
 
 - Another domain is reached through its service, or its use cases, with their params and its model, never through its table. A

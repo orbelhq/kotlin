@@ -8,10 +8,10 @@ import app.orders.domain.OrderChanged
 import app.orders.domain.OrderClosed
 import app.orders.domain.OrderError
 import app.orders.domain.OrderNotFound
-import app.orders.http.OrderController
-import app.orders.http.OrderUseCases
-import app.orders.http.orderRoutes
 import app.orders.infrastructure.SqlOrders
+import app.orders.interfaces.OrderController
+import app.orders.interfaces.OrderUseCases
+import app.orders.interfaces.orderRoutes
 import com.orbelhq.orbel.foundation.OrbelApp
 import com.orbelhq.orbel.http.ProblemType
 import com.orbelhq.orbel.routing.Routes

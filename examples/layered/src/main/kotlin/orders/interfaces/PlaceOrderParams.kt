@@ -1,4 +1,4 @@
-package app.orders.http
+package app.orders.interfaces
 
 import app.orders.domain.OrderLine
 import app.orders.domain.values.Money

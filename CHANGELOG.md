@@ -11,6 +11,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- In the example in layers, the folder `http/` becomes `interfaces/`, the name that Orbel `0.1.0-rc.1` asks for.
 - `./orbel check` holds the role of each file of a domain: the tables stay in the service, or in `infrastructure/`. `AGENTS.md` says
   it.
 - A new project uses Orbel `0.1.0-alpha.12`, which bounds the connections, the queries and the memory of the API: its `UPGRADE.md`

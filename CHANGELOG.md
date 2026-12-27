@@ -5,6 +5,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** Orbel finds the domains, so `bootstrap/Routes.kt` goes: a folder of `src/main/kotlin/` is served by its
+  `UserRoutes.kt` or its `OrderModule.kt`. `bootstrap/App.kt` holds `configure(app)`, with what the project adds. It needs the version of
+  Orbel after `0.1.0-rc.1`, whose `UPGRADE.md` says how to move a project.
+
 ## [0.1.0-rc.1] - 2026-12-27
 
 ### Added

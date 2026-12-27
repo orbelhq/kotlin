@@ -55,6 +55,6 @@ app.database.query("SELECT name, COUNT(*) AS sold FROM sales WHERE year = ? GROU
 
 ## Seeds
 
-`database/seeds/<Domain>.kt` creates fake rows through the service, and `bootstrap/Routes.kt` declares it with
+`database/seeds/<Domain>.kt` creates fake rows through the service, and `bootstrap/App.kt` declares it with
 `app.seeds(::seedUsers)`: `examples/flat/database/seeds/Users.kt` is an example. `Fake` gives `name()`, `word()`, `sentence(6)`,
 `number(1..100)`, `boolean()` and `pick(Status.entries)`. `./orbel db seed` runs them.

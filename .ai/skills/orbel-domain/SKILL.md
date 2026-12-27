@@ -24,7 +24,7 @@ The first word is the name of the model in PascalCase, then come its fields: `st
 | `database/migrations/<number>_create_products.sql` | Its table                                                           |
 | `tests/feature/products/ProductTest.kt`   | The tests that call its routes as a client does                              |
 
-It adds `productRoutes(app)` to the last version of `bootstrap/Routes.kt`. Then tighten the bounds of each field in
+Orbel serves it at once, in every version: nothing lists it. Then tighten the bounds of each field in
 `ProductParams.kt`, add a `UNIQUE` constraint to the migration where one is needed, and run `./orbel check`.
 
 - Another domain reaches the products through `ProductService`, received in its constructor. It never opens the table `products`.
@@ -49,4 +49,4 @@ they are at https://github.com/orbelhq/kotlin/tree/HEAD/examples/layered.
 3. `infrastructure/`: the adapter of the port, `SqlOrders`, which turns a missing row into the error of the domain.
 4. `interfaces/`: the routes, the controller, the params and the response.
 5. `OrderModule.kt`: `orderModule(app)` builds them all, gives each error a status with `app.problems<OrderError> { ... }`, and gives the
-   routes. `bootstrap/Routes.kt` lists it in a version.
+   routes. Orbel finds it by its name.

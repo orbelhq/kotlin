@@ -5,11 +5,10 @@ description: Sign clients in and protect routes in an Orbel Kotlin API (Bearer s
 
 # Sessions
 
-A session holds a `@Serializable` class. `bootstrap/Routes.kt` makes the sessions once, and gives them to the domains that need them:
+A session holds a `@Serializable` class. Each domain that needs the sessions asks for them in its routes, and gets the same ones:
 
 ```kotlin
 val sessions = app.sessions<Account>()
-app.version(1, authRoutes(app, sessions), orderRoutes(app, sessions))
 ```
 
 The controller of the domain `auth` signs a client in, and gives the token once:
@@ -31,7 +30,7 @@ suspend fun signOut(session: Session<Account>): Unit = sessions.end(session)
 - The first argument of `start` names the account for ever: `sessions.endAll("${user.id.value}")` ends all of its sessions when the
   password changes, and `sessions.rotate(session)` gives a new token when its rights change.
 - Only the SHA-256 of a token is stored, for `SESSION_LIFETIME` seconds, in the cache of the machine. Several machines share
-  `app.sessions<Account>(DatabaseSessions(app.database))`, whose table is a migration.
+  `app.sessionStore(DatabaseSessions(app.database))`, in `bootstrap/App.kt`, whose table is a migration.
 - For a browser, set `SESSION_COOKIE=true`, answer `Reply(value, "Set-Cookie" to sessions.cookie(session))`, and return
   `session.csrfToken`: the browser sends it in `X-CSRF-Token` on every `POST`, `PUT`, `PATCH` and `DELETE`. Remove the cookie with
   `sessions.expiredCookie()`.

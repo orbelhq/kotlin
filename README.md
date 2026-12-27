@@ -51,10 +51,9 @@ curl localhost:8000/openapi.json
 
 | Path                             | What it holds                                                         |
 | -------------------------------- | --------------------------------------------------------------------- |
-| `bootstrap/App.kt`               | What every domain shares: the middlewares, the limit of each client   |
-| `bootstrap/Routes.kt`            | The domains of each version, a line each, then the seeds              |
+| `bootstrap/App.kt`               | What the project adds: the middlewares, the versions, the seeds       |
 | `src/main/kotlin/<domain>/`      | A domain. The folder holds nothing else, but `Main.kt`                |
-| ↳ `<Model>Routes.kt`             | Its endpoints                                                         |
+| ↳ `<Model>Routes.kt`             | Its endpoints, that Orbel finds: no file lists the domains            |
 | ↳ `<Model>Controller.kt`         | What answers each of them                                             |
 | ↳ `<Model>Params.kt`             | What a client may send, validated                                     |
 | ↳ `<Model>Response.kt`           | The public JSON                                                       |

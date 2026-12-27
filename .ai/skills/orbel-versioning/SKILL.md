@@ -5,11 +5,13 @@ description: Version the routes of an Orbel Kotlin API and document them. Use wh
 
 # Versions
 
-- `app.version(1, productRoutes(app))` of `bootstrap/Routes.kt` is version 1, served under `/v1`. A client may also send
-  `Accept-Version: 1` on a path without a prefix.
-- A breaking change goes in a new version: `app.version(2, productRoutesV2(app), orderRoutes(app))`, with every domain that `v2` has. Give
-  the domain that breaks a second function of routes, in the same file. Adding a field or a route is not breaking.
-- Announce the end of an old version:
+- Every domain is in version 1, under `/v1`. A client may also send `Accept-Version: 1` on a path without a prefix.
+- A breaking change goes in a new version. Write `ProductRoutesV2.kt` beside `ProductRoutes.kt`, with `productRoutesV2(app)` and every
+  route that `/v2/products` has. A domain in layers has an `OrderModuleV2.kt`, which leaves `app.problems` to the first module. Adding a
+  field or a route is not breaking.
+- `app.versions(2)`, in `bootstrap/App.kt`, opens `/v2`. The domains without an entry for it answer as in `/v1`; one that leaves it has
+  an entry without a route. Until this line, `./orbel routes` names what is not served.
+- Announce the end of an old version, in `bootstrap/App.kt`:
 
   ```kotlin
   app.deprecate(1, Deprecation(Instant.parse("2027-01-01T00:00:00Z"), Instant.parse("2027-07-01T00:00:00Z"), "https://example.com/v2"))

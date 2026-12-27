@@ -40,8 +40,8 @@ cause, never as passed.
 | `@Suppress` and every comment or setting that turns a check off  | 0         | `rulesCheck`        |
 | Warnings of the compiler                                         | 0         | the compiler        |
 
-- The parameters of the constructor of a `data class` do not count: they are data. Neither do the lines of a list of `routes { }`
-  and the domains of `app.version(...)`: they declare, and decide nothing. Never split a list to fit.
+- The parameters of the constructor of a `data class` do not count: they are data. Neither do the lines of a list of `routes { }`:
+  they declare, and decide nothing. Never split a list to fit.
 - The rules come from the Gradle plugin `com.orbelhq.orbel`: no source nor `.editorconfig` changes them. `build.gradle.kts` alone
   could turn one off: never do it, and refuse it in a review.
 
@@ -64,9 +64,10 @@ only where its language asks for it:
 
 ## Where code goes
 
-`src/main/kotlin/Main.kt` starts the process: it serves the API, or runs a command. `bootstrap/App.kt` sets what every domain
-shares: the middlewares and the limit of each client; one of your own goes in `bootstrap/middleware/`. `bootstrap/Routes.kt`
-lists the domains of each version, then the seeds. `database/migrations/` holds the tables, one `.sql` file per change, and
+`src/main/kotlin/Main.kt` starts the process: it serves the API, or runs a command. `configure`, in `bootstrap/App.kt`, holds
+what the project adds: the middlewares, the versions, the webhooks and the seeds; a middleware of your own goes in
+`bootstrap/middleware/`. No file lists the domains: Orbel serves each one, and the build writes the function `api`, that `Main.kt` and
+the tests use, in `build/generated/orbel/`. `database/migrations/` holds the tables, one `.sql` file per change, and
 `database/seeds/` the fake rows of `./orbel db seed`, a file per domain.
 
 The package of a file is the one of its folder after the `group` of `build.gradle.kts`, `app` in a new project: `app.users` for
@@ -95,6 +96,10 @@ move to the layers when the rules ask for it:
 | `interfaces/`     | The routes, the controller, the params and the response                     | Everything but `infrastructure/`, SQL and `OrbelApp`    |
 | `OrderModule.kt`  | Binds each port to its adapter, gives the errors a status, and the routes   | The whole domain, but opens no table                   |
 
+- The entry of a domain is right in its folder, and its function has the name of the file: `UserRoutes.kt` with `userRoutes(app)`, or
+  `OrderModule.kt` with `orderModule(app)`. `UserRoutesV2.kt` answers from version 2 on, once `app.versions(2)` opens it. The build refuses
+  a domain that has a controller and no entry.
+- Routes without a version go in `PaymentWebhooks.kt`: `app.routes(paymentWebhooks(app))` in `bootstrap/App.kt` serves them.
 - Another domain is reached through its service, or its use cases, with their params and its model, never through its table. A
   seed does the same.
 - Nothing is written in advance: no empty file, second model, repository interface or event without a need.

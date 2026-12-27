@@ -26,7 +26,7 @@ class ProductTest {
 }
 ```
 
-- `api` is that of `bootstrap/Routes.kt`. `testApi(::api)` gives each test an API of its own: a database in a new file, whose tables
+- `api` is the function that the build writes: `bootstrap/App.kt`, then every domain. `testApi(::api)` gives each test an API of its own: a database in a new file, whose tables
   the migrations just created, and an empty cache. It calls the API without a server: `get`, `post`, `put`, `patch` and `delete`.
 - `response.data<ProductResponse>()` reads the value, `response.json().at("errors.name.0")` a part of the JSON, and
   `response.headers["ETag"]` a header.

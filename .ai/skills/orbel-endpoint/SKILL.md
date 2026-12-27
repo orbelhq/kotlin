@@ -12,11 +12,13 @@ description: Add or change an endpoint of an Orbel Kotlin API. Use when adding a
 4. The route, in the list of `ProductRoutes.kt`:
 
    ```kotlin
-   post("/products/{id:int}/publish") {
+   put("/products/{id:int}/publication") {
        summary = "Publish a product"
        handle(products::publish)
    }
    ```
+
+   A path names a thing, never an action: `PUT` a `publication`, not `POST` to `publish`.
 
 5. A test in `tests/feature/products/ProductTest.kt`, then `./orbel check`.
 

@@ -101,7 +101,7 @@ move to the layers when the rules ask for it:
 - Dependencies are explicit: a class receives what it uses in its constructor. Every request shares it: it holds no `var`.
 - What holds the tables is private, `private val table`, and what a service shows writes its type: `fun find(id: UserId): User`.
 - The module and `bootstrap/` give `app` to what opens the tables, and open none.
-  `DatabaseSessions(app.database)`, with its import, is of Orbel and stays there.
+  `DatabaseSessions(app.database)` is of Orbel and stays there.
 
 `tests/feature/` calls the API as a client does, a folder per domain, with `ApiTest.kt` for the API itself. `tests/unit/` tests the
 rules of a model without HTTP nor a database.

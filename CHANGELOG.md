@@ -13,7 +13,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 - `./orbel check` holds the role of each file of a domain: the tables stay in the service, or in `infrastructure/`. `AGENTS.md` says
   it.
-- A new project uses Orbel `0.1.0-alpha.11`, which bounds the connections, the queries and the memory of the API: its `UPGRADE.md`
+- A new project uses Orbel `0.1.0-alpha.12`, which bounds the connections, the queries and the memory of the API: its `UPGRADE.md`
   says what to set behind a proxy.
 - `.env.example` shows `DATABASE_TIMEOUT`, `MAX_CONNECTIONS` and `DATABASE_READ_URL`, a replica read only where the code asks
   for it, and `compose.yaml` starts the API again when it stops.

@@ -18,7 +18,8 @@ This is the starting point of a new API with [Orbel for Kotlin](https://github.c
 framework for JSON APIs, organised by business domain. It starts empty, with its tests and a Docker setup:
 `./orbel make resource` writes your first domain, and [`examples/`](examples) shows two.
 
-> **Warning:** Version 0.x is an alpha: its API may still change. It is not ready for production.
+> **Warning:** Orbel `0.1.0` is a release candidate: try it on a real project, and wait for `0.1.0` before production. Before 1.0, a
+> minor version may still break the API.
 
 ## Getting Started
 

@@ -5,6 +5,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0-rc.1] - 2026-12-27
+
 ### Added
 
 - The first steps name the package of the project, with `./orbel package com.acme.shop`.
